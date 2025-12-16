@@ -1,0 +1,187 @@
+/* src/styles.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* iOS/Android: eliminar resaltado gris al tocar y unificar apariencia de botones */
+html, body, #root {
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, .payment-btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+input, textarea, select, .react-select__control {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+/* Evitar que iOS imponga estilos nativos que cambian el color de fondo */
+button, .payment-btn {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Scrollbar - dark, delgada y redondeada */
+:root {
+  --scrollbar-rail: #0f172a;      /* slate-900 */
+  --scrollbar-track: #1f2937;     /* slate-800 */
+  --scrollbar-thumb: #475569;     /* slate-600 */
+  --scrollbar-thumb-hover: #64748b; /* slate-500 */
+}
+
+/* WebKit (Chrome, Edge, Safari) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--scrollbar-rail);
+  border-radius: 9999px;
+  /* pista interior ligeramente más clara para el efecto del mock */
+  box-shadow: inset 0 0 0 4px var(--scrollbar-track);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  /* borde crea separación con la pista interior */
+  border: 3px solid var(--scrollbar-track);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* Firefox moderno */
+.custom-scrollbar {
+  scrollbar-width: thin; /* ancho delgado */
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Animación para mensajes */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* Animación de swipe existente */
+@keyframes swipe-hint {
+  0% {
+    transform: translateX(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(20px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0.8;
+  }
+}
+
+.animate-swipe-hint {
+  animation: swipe-hint 1.5s ease-in-out infinite;
+}
+
+/* Asegurar que los elementos interactivos sean clickeables */
+.react-joyride__spotlight {
+  pointer-events: auto !important;
+  z-index: 10002 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.5) !important;
+}
+
+.react-joyride__tooltip button {
+  z-index: 10010 !important;
+}
+
+.soup-selector {
+  position: relative;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+}
+
+.slide-item {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 100%;
+}
+
+/* Animaciones existentes */
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-bounce-once {
+  animation: bounce 0.5s ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+.animate-pulse-fade {
+  animation: pulse-fade 2s ease-in-out infinite;
+}
+
+@keyframes pulseFade {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Placeholder en negrita */
+.placeholder-bold::placeholder {
+  font-weight: 600;
+  color: #6b7280;
+}
